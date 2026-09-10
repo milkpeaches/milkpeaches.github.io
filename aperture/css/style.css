@@ -1,4 +1,5 @@
 /* =========================================================
+   adapted from: 
    APERTURE — photography portfolio
    Design: darkroom monochrome (cool ink + fog paper) with a
    single cyanotype-blue accent. Bodoni Moda display / Archivo
@@ -7,15 +8,15 @@
 
 :root {
   /* palette */
-  --ink:        #15171e;   /* cool near-black */
-  --graphite:   #20242e;   /* raised dark surfaces */
+  --ink:       #CEEDE5;   /* buttons? cool near-black */
+  --graphite:   #ddecd9;   /* contact form */
   --slate:      #2b3040;   /* borders on dark */
   --paper:      #eef0f3;   /* cool light grey */
   --paper-2:    #e4e7ec;   /* recessed light surface */
   --white:      #fafbfc;
   --fog:        #767c89;   /* secondary text */
   --fog-dim:    #9aa0ab;
-  --cyan:       #2f5d74;   /* cyanotype accent */
+  --cyan:        #fae3ed;   /* cyanotype accent */
   --cyan-lift:  #3e7590;
   --cyan-soft:  #dfe8ec;
   --line:       #d7dbe1;   /* hairline on paper */
@@ -24,6 +25,9 @@
   --f-display: "Bodoni Moda", Georgia, serif;
   --f-body:    "Archivo", system-ui, sans-serif;
   --f-mono:    "Space Mono", ui-monospace, monospace;
+
+
+
 
   /* system */
   --shell: 1240px;
@@ -200,7 +204,7 @@ ul { margin: 0; }
   justify-content: space-between;
 }
 .ap-header.is-scrolled {
-  /*background: rgba(21,23,30,.92);*/
+  background: #dcf0f280;
   /*backdrop-filter: blur(5px);*/
   box-shadow: 0 1px 0 rgba(255,255,255,.06);
   border-bottom: 1px;
@@ -212,8 +216,11 @@ ul { margin: 0; }
   align-items: center;
   gap: .6rem;
   color: var(black);
-  font-family: var(--f-mono);
-  font-size: 1.35rem;
+  font-family: "Jacquard 24", system-ui;
+  /*font-family: "Jersey 15", system-ui;*/
+  font-weight: 400;
+  font-style: normal;
+  font-size: 2rem;
   letter-spacing: .02em;
 }
 .ap-brand:hover { color: var(--white); }
@@ -225,7 +232,7 @@ ul { margin: 0; }
 .ap-nav { display: flex; align-items: center; }
 .ap-nav__list {
   font-family: var(--f-mono);
-  text-transform: uppercase;
+  text-transform: lowercase;
   list-style: none;
   display: flex;
   align-items: center;
@@ -246,13 +253,16 @@ ul { margin: 0; }
   width: 0; height: 1px;
   background: var(--cyan-lift);
   transition: width .3s var(--ease);
+  
 }
 .ap-nav__list a:hover,
-.ap-nav__list a.is-current { color: var(black); }
+.ap-nav__list a.is-current { 
+  box-shadow:0 2px 0 16px inset grey;
+  color: var(black); }
 .ap-nav__list a:hover::after,
 .ap-nav__list a.is-current::after { width: 100%; }
 
-.ap-nav__cta {
+.ap-nav__cta { /*shop*/
   border: 1px solid rgba(0,0,0,.4);
   border-radius: 2px;
   padding: .5rem 1.05rem !important;
@@ -262,7 +272,10 @@ ul { margin: 0; }
   text-transform: uppercase;
 }
 .ap-nav__cta::after { display: none; }
-.ap-nav__cta:hover { background: var(--white); color: var(--ink) !important; border-color: var(--white); }
+.ap-nav__cta:hover { 
+  background: var(--white); 
+
+  color: var(--ink) !important; border-color: var(--white); }
 
 /* burger */
 .ap-nav__toggle {
